@@ -16,14 +16,18 @@
       "UpstreamHttpMethod": [ "GET", "POST", "PUT", "DELETE" ],
       "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
     },
-
     {
       "DownstreamPathTemplate": "/api/audit/{everything}",
       "DownstreamScheme": "http",
-      "DownstreamHostAndPorts": [{ "Host": "localhost", "Port": 5003 }],
+      "DownstreamHostAndPorts": [
+        { "Host": "localhost", "Port": 5003 }
+      ],
       "UpstreamPathTemplate": "/api/audit/{everything}",
       "UpstreamHttpMethod": [ "GET", "POST" ],
-      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" },
+      "AddHeadersToDownstream": {
+        "X-INTERNAL-KEY": "cms-dev-internal-key-dev"
+      }
     },
     {
       "DownstreamPathTemplate": "/api/complaints/{everything}",
